@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Links</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            width: 50%;
+            margin: 40px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        input[type="text"], input[type="email"] {
+            width: 100%;
+            height: 40px;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+        button {
+            width: 100%;
+            height: 40px;
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #3e8e41;
+        }
+        .links {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Social Media Links</h2>
+        <form id="socialMediaForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="facebook">Facebook:</label>
+            <input type="text" id="facebook" name="facebook" placeholder="https:                                
+
+            <label for="twitter">Twitter:</label>
+            <input type="text" id="twitter" name="twitter" placeholder="https://twitter.com/yourhandle">
+
+            <label for="instagram">Instagram:</label>
+            <input type="text" id="instagram" name="instagram" placeholder="https:                                
+
+            <label for="linkedin">LinkedIn:</label>
+            <input type="text" id="linkedin" name="linkedin" placeholder="https://www.linkedin.com/in/yourprofile">
+
+            <button type="button" onclick="generateLinks()">Generate Links</button>
+        </form>
+        <div class="links" id="links"></div>
+    </div>
+
+    <script>
+        function generateLinks() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const facebook = document.getElementById('facebook').value;
+            const twitter = document.getElementById('twitter').value;
+            const instagram = document.getElementById('instagram').value;
+            const linkedin = document.getElementById('linkedin').value;
+
+            const linksHtml = `
+                <h2>Your Links:</h2>
+                <p>Name: ${name}</p>
+                <p>Email: <a href="mailto:${email}">${email}</a></p>
+                ${facebook ? `<p>Facebook: <a href="${facebook}">${facebook}</a></p>` : ''}
+                ${twitter ? `<p>Twitter: <a href="${twitter}">${twitter}</a></p>` : ''}
+                ${instagram ? `<p>Instagram: <a href="${instagram}">${instagram}</a></p>` : ''}
+                ${linkedin ? `<p>LinkedIn: <a href="${linkedin}">${linkedin}</a></p>` : ''}
+            `;
+
+            document.getElementById('links').innerHTML = linksHtml;
+        }
+    </script>
+</body>
+</html>
